@@ -101,7 +101,7 @@ form label{font-size:14px;font-weight:500}form .w{grid-column:1/-1}
 .mini #full{display:block}#full{display:none;min-height:36px;padding:4px 12px;background:#ffffff1c;border:0;color:#fff;font-size:14px}
 #mini li{display:grid;grid-template-columns:auto 52px minmax(0,1fr);gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}#mini ul{list-style:none;margin:0;padding:0}
 #mini b{font-weight:600}#mini span{overflow-wrap:anywhere}
-#mac{border-top:1px solid var(--line);margin-top:16px;padding-top:16px}#mac .bar{margin:10px 0 0}
+#mac,#bk{border-top:1px solid var(--line);margin-top:16px;padding-top:16px}#mac .bar,#bk .bar{margin:10px 0 0}
 /* 다듬은 모양 */
 h1{font-size:20px;font-weight:600;letter-spacing:-.03em}
 header{padding:16px max(3vw,16px) 26px}
@@ -142,7 +142,7 @@ dialog{margin:auto 0 0;width:100%;max-width:100%;border-radius:24px 24px 0 0;max
 <section id="mini" aria-label="다가오는 일정"><ul id="mu"></ul></section>
 <div id="note" role="status">저장된 시간표를 불러오는 중이에요…</div>
 <main><div class="wrap">
-<section id="v-week"><div class="bar"><h2 id="wt"></h2><button class="sq" id="wp" aria-label="이전 주">‹</button><button id="wn0">오늘</button><button class="sq" id="wn" aria-label="다음 주">›</button><button id="nb">알림·위젯</button><button id="wc">시간표 복사</button></div>
+<section id="v-week"><div class="bar"><h2 id="wt"></h2><button class="sq" id="wp" aria-label="이전 주">‹</button><button id="wn0">오늘</button><button class="sq" id="wn" aria-label="다음 주">›</button><button id="nb">설정</button><button id="wc">시간표 복사</button></div>
 <div class="bar"><div class="pick" id="pick" role="group" aria-label="보기"><button id="pk-all" data-p="all">전체</button><button id="pk-lesson" data-p="lesson">레슨</button><button id="pk-me" data-p="me">개인</button></div><span class="sub" id="hs"></span></div>
 <div class="tip" id="tip" hidden><span>알림을 보낸 뒤 시간표가 바뀌었어요.</span><button id="tb">다시 보내기</button></div>
 <div class="cols"><div class="grid" id="grid"></div><aside id="side"></aside></div></section>
@@ -173,12 +173,13 @@ dialog{margin:auto 0 0;width:100%;max-width:100%;border-radius:24px 24px 0 0;max
 <label class="w">메모<textarea id="s-memo" name="memo" rows="2" maxlength="500"></textarea></label>
 <p class="warn w" id="se" role="status" hidden></p>
 <div class="bar w" style="margin:0"><button class="main">저장</button><button type="button" class="del" id="sdel">학생과 기록 삭제</button></div></form></dialog>
-<dialog id="nd" aria-labelledby="nh"><div class="dt"><h2 id="nh">알림과 위젯</h2><button type="button" data-x>닫기</button></div>
+<dialog id="nd" aria-labelledby="nh"><div class="dt"><h2 id="nh">알림</h2><button type="button" data-x>닫기</button></div>
 <p style="margin:12px 0 0">일정을 아이폰 캘린더에 넣으면, 이 앱을 닫아 두어도 시작 전에 캘린더가 알려 줘요.</p>
 <form id="nf"><label class="w">언제 알릴까요<select id="n-lead" name="lead"><option value="10">10분 전</option><option value="30">30분 전</option><option value="60" selected>60분 전</option><option value="120">2시간 전</option><option value="1440">하루 전</option></select></label>
 <label class="chk"><input type="checkbox" id="n-l" name="l" checked>레슨</label><label class="chk"><input type="checkbox" id="n-m" name="m" checked>개인 시간</label>
 <p class="warn w" id="ne" role="status" hidden></p><button class="main w" id="nsave">캘린더 파일 만들기</button></form>
 <ol><li>파일이 나오면 캘린더로 열거나, “파일에 저장”한 뒤 파일 앱에서 눌러 여세요.</li><li>“모두 추가”를 누르고 새 캘린더(예: 레슨 알림)를 만들어 거기에 넣으세요.</li><li>시간표가 바뀌면 그 캘린더를 지우고 파일을 다시 넣으세요. 저절로 바뀌지는 않아요.</li></ol>
+<div id="bk"><h2>백업</h2><p class="sub" id="bkt" style="margin:6px 0 0">학생, 일정, 정산을 파일 하나로 보관하거나 다른 기기로 옮길 수 있어요.</p><div class="bar"><button id="bout">백업 파일 만들기</button><button id="bin">백업 불러오기</button><input type="file" id="bfile" accept=".json,application/json" hidden></div><p class="warn" id="be" role="status" hidden></p></div>
 <div id="mac" hidden><h2>맥</h2><p class="sub" id="mact" style="margin:6px 0 0"></p><div class="bar"><button id="minst" hidden>맥 앱으로 설치</button><button id="mmini" hidden>작은 위젯으로 띄우기</button><button id="mtray" hidden>메뉴 막대에 보이기</button><button id="mnoti" hidden>맥 알림 켜기</button></div></div></dialog>
 
 <dialog id="ad" aria-labelledby="ah"><div class="dt"><h2 id="ah"></h2><button type="button" data-x>닫기</button></div>
@@ -512,14 +513,53 @@ $('nf').onsubmit=async e=>{e.preventDefault();
   if(!dl)return bad('이 화면에서는 파일을 만들 수 없어요. claude.ai에 로그인한 상태로 열어 주세요.');
   const f=ics(lead,l,m),g=sig();if(!f.n)return bad('앞으로 잡힌 일정이 없어요. 고른 항목을 확인해 주세요.');
   $('nsave').disabled=true;$('ne').hidden=true;
-  try{await dl.save({filename:'레슨-알림.ics',data:f.text});commit([['settings','main',{...T.settings.main,alarm:{lead,l,m,sig:g}}]],'파일을 만들었어요. 캘린더에 추가해야 알림이 울려요',true)}
+  try{await dl.save({filename:'lesson-alarm.ics',data:f.text});commit([['settings','main',{...T.settings.main,alarm:{lead,l,m,sig:g}}]],'파일을 만들었어요. 캘린더에 추가해야 알림이 울려요',true)}
   catch(x){bad(x?.code==='declined'?'파일 저장을 취소했어요.':x?.code==='rate_limited'?'잠시 뒤 다시 눌러 주세요.':'파일을 만들지 못했어요. Safari에서 이 페이지를 열어 다시 시도해 주세요.')}
   $('nsave').disabled=false;
 };
+// claude.ai 밖에서 열면 이 브라우저(localStorage)에 저장한다. 쓰는 방법은 claude.ai 의 db 와 같다
+const alone=!window.claude?.use,KEY='lesson-timetable-db';
+function localDb(){
+  const read=()=>{const v=localStorage.getItem(KEY);return v?JSON.parse(v):{}},subs=[];
+  const snap=c=>({docs:Object.entries(read()[c]||{}).map(([id,v])=>({id,data:()=>v})),metadata:{fromCache:false}}),fire=c=>subs.filter(x=>x[0]===c).forEach(x=>x[1](snap(c)));
+  read();localStorage.setItem(KEY+'-test','1');localStorage.removeItem(KEY+'-test');
+  addEventListener('storage',e=>{if(e.key===KEY||e.key===null)for(const[c,f]of subs)f(snap(c))});
+  const write=(c,id,v)=>{const a=read();a[c]??={};if(v)a[c][id]=v;else delete a[c][id];localStorage.setItem(KEY,JSON.stringify(a))};
+  return{collection:c=>({onSnapshot:f=>{subs.push([c,f]);setTimeout(()=>f(snap(c)))}}),doc:q=>{const[c,id]=q.split('/');return{set:async v=>write(c,id,v),delete:async()=>write(c,id,null)}}};
+}
+const localSave={save:async({filename,data})=>{const a=document.createElement('a'),u=URL.createObjectURL(new Blob([data],{type:filename.endsWith('.ics')?'text/calendar;charset=utf-8':'application/json'}));a.href=u;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)}};
+function standalone(){
+  for(const[rel,href]of[['manifest','manifest.webmanifest'],['apple-touch-icon','icon-180.png'],['icon','icon-180.png']]){const l=document.createElement('link');l.rel=rel;l.href=href;document.head.append(l)}
+  $('bkt').textContent='이 링크에서는 지금 쓰는 기기의 이 브라우저에만 저장돼요. 방문 기록을 지우면 함께 지워질 수 있으니 가끔 백업해 주세요. 다른 기기로는 백업 파일로 옮겨요.';
+  navigator.storage?.persist?.().catch(()=>{});
+  if(location.protocol==='https:')navigator.serviceWorker?.register('sw.js').catch(()=>{});
+}
+const bad=m=>{$('be').textContent=m;$('be').hidden=!m};
+$('bout').onclick=async()=>{bad('');if(!ready)return bad('시간표를 아직 불러오지 못했어요.');if(!dl)return bad('이 화면에서는 파일을 만들 수 없어요.');
+  try{await dl.save({filename:`lesson-backup-${today()}.json`,data:JSON.stringify({app:'lesson-timetable',version:1,data:T},null,1)});toast('백업 파일을 만들었어요. 학생 정보가 들어 있으니 안전한 곳에 두세요')}catch(e){if(e?.code!=='declined')bad('백업 파일을 만들지 못했어요.')}};
+$('bin').onclick=()=>{bad('');$('bfile').value='';$('bfile').click()};
+// 백업 파일은 모양을 확인하고 아는 값만 옮긴다
+function clean(d){
+  const id=x=>/^[\w-]{1,80}$/.test(x),day=x=>/^\d{4}-\d{2}-\d{2}$/.test(x),str=(x,n)=>typeof x==='string'?x.slice(0,n):'',num=(x,a,b)=>typeof x==='number'&&x>=a&&x<=b,o={},obj=x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{};
+  const each=(c,f)=>{o[c]={};for(const[k,v]of Object.entries(obj(d[c]))){const x=id(k)&&f(obj(v),k);if(x)o[c][k]=x}};
+  each('students',v=>str(v.name,30)&&{name:str(v.name,30),subject:str(v.subject,30),phone:str(v.phone,30),memo:str(v.memo,500),aid:id(v.aid)?v.aid:'',per:v.per==='month'?'month':'per',fee:num(v.fee,0,1e12)?v.fee:0,color:num(v.color,0,7)?v.color|0:0});
+  each('academies',v=>str(v.name,30)&&AT[v.type]&&num(v.amt,0,1e12)&&{name:str(v.name,30),type:v.type,amt:v.amt});
+  each('lessons',v=>day(v.from)&&num(v.start,0,1439)&&num(v.dur,1,1440)&&(v.me===true?str(v.title,30):o.students[v.sid])&&{...(v.me===true?{me:true,title:str(v.title,30)}:{sid:v.sid}),from:v.from,until:day(v.until)?v.until:'',start:v.start,dur:v.dur,place:str(v.place,40)});
+  each('marks',v=>{if(!o.lessons[v.lid])return;const e={};for(const[k,m]of Object.entries(obj(v.d)))if(day(k)&&m){const x={status:ST[m.status]?m.status:'',note:str(m.note,500)};if(day(m.to))x.to=m.to;if(num(m.start,0,1439))x.start=m.start;if(num(m.dur,1,1440))x.dur=m.dur;if(typeof m.place==='string')x.place=str(m.place,40);if(typeof m.title==='string')x.title=str(m.title,30);e[k]=x}return{lid:v.lid,d:e}});
+  each('pays',v=>({p:Object.fromEntries(Object.entries(obj(v.p)).filter(([k])=>id(k)).map(([k,x])=>[k,x===true]))}));
+  each('settings',(v,k)=>k==='main'&&{abs:v.abs===true,tax:v.tax==='aca'?'aca':'all'});
+  return o;
+}
+$('bfile').onchange=async()=>{const f=$('bfile').files[0];if(!f)return;if(!ready)return bad('시간표를 아직 불러오지 못했어요.');
+  let d;try{d=JSON.parse(await f.text())}catch{return bad('백업 파일을 읽지 못했어요.')}
+  if(d?.app!=='lesson-timetable'||!d.data)return bad('이 앱에서 만든 백업 파일이 아니에요.');
+  const n=clean(d.data),ops=[];for(const c in T){for(const k in T[c])if(!n[c][k])ops.push([c,k,null]);for(const k in n[c])ops.push([c,k,n[c][k]])}
+  $('nd').close();commit(ops,`백업을 불러왔어요. 지금 내용을 학생 ${Object.keys(n.students).length}명의 시간표로 바꿨어요`)};
 async function connect(){
   window.claude?.use?.('downloads').then(x=>dl=x,()=>{});macStart().catch(()=>{});
   const slow=setTimeout(()=>{if(!ready)note('아직 저장소에 연결하지 못했어요. 연결되면 자동으로 열려요.')},10000);
-  db=await(window.claude?.use?.('db')??null);
+  if(alone){standalone();dl=localSave;try{db=localDb()}catch{clearTimeout(slow);note('이 브라우저에서는 저장할 수 없어요. 시크릿 모드라면 일반 창에서 열어 주세요.');return}}
+  else db=await(window.claude?.use?.('db')??null);
   if(!db){clearTimeout(slow);note('저장소에 연결할 수 없어요. claude.ai에 로그인한 상태로 이 페이지를 열어 주세요.');return}
   for(const c in T)db.collection(c).onSnapshot(s=>{
     T[c]=Object.fromEntries(s.docs.map(d=>[d.id,d.data()]));
