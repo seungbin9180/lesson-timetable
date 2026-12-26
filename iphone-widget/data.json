@@ -1,0 +1,13 @@
+{"at": "2026-12-26T09:10:00Z",
+"items": [
+{"id": "sample-lesson-000001", "name": "예시 피아노 레슨", "mine": false, "from": "2026-12-28", "until": "", "start": 960, "minutes": 60, "place": "1번 연습실"},
+{"id": "sample-lesson-000002", "name": "예시 바이올린 레슨", "mine": false, "from": "2026-12-28", "until": "", "start": 1050, "minutes": 60, "place": "2번 연습실"},
+{"id": "sample-lesson-000003", "name": "예시 운동", "mine": true, "from": "2026-12-29", "until": "", "start": 1080, "minutes": 60, "place": ""},
+{"id": "sample-lesson-000004", "name": "예시 초등반", "mine": false, "from": "2026-12-30", "until": "2027-06-30", "start": 900, "minutes": 90, "place": "학원 2층 A교실"},
+{"id": "sample-lesson-000005", "name": "예시 첼로 레슨", "mine": false, "from": "2026-12-27", "until": "2026-12-27", "start": 840, "minutes": 30, "place": "1번 연습실"},
+{"id": "sample-lesson-000006", "name": "예시 개인 연습", "mine": true, "from": "2027-01-01", "until": "", "start": 660, "minutes": 120, "place": "집"}
+],
+"changes": [
+{"id": "sample-lesson-000002", "on": "2027-01-04", "to": "2027-01-05", "off": false, "start": 1140, "minutes": 60, "name": "예시 바이올린 보강", "place": "2번 연습실"},
+{"id": "sample-lesson-000001", "on": "2027-01-04", "to": "", "off": true, "start": -1, "minutes": -1, "name": "", "place": ""}
+]}
