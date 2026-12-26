@@ -405,10 +405,10 @@ function openLesson(o,v){
   cur=o;const old=!!o.lid,l=T.lessons[o.lid];if(old&&!l)return;
   $('lh').textContent=old?lab(o):'일정 추가';
   const dur=+(v?.dur||o.dur||60);
-  $('l-dur').innerHTML=[...new Set([30,60,90,120,150,180,dur])].sort((a,b)=>a-b).map(n=>`<option value="${n}">${n}분</option>`).join('');
+  $('l-dur').innerHTML=[...new Set([...Array.from({length:18},(_,i)=>(i+1)*10),dur])].sort((a,b)=>a-b).map(n=>`<option value="${n}">${n}분</option>`).join('');
   $('l-aid').innerHTML=aidOpts(v?.aid||'');
   const x=v||{kind:o.me?'me':'lesson',name:o.sid||o.me&&old?nm(o):'',date:o.date,start:hm(o.start),dur,rep:old&&l.from===l.until?'1':'w',until:old&&l.from!==l.until?l.until||'':'',place:o.place||'',note:o.note||''};
-  $('l-start').innerHTML=[...new Set([...Array.from({length:48},(_,i)=>hm(i*30)),x.start])].filter(Boolean).sort().map(t=>`<option>${t}</option>`).join('');
+  $('l-start').innerHTML=[...new Set([...Array.from({length:144},(_,i)=>hm(i*10)),x.start])].filter(Boolean).sort().map(t=>`<option>${t}</option>`).join('');
   for(const k in x)if(lf[k])lf[k].value=x[k];
   lf.name.readOnly=old&&!o.me;$('lkind').hidden=old;kind();$('lst').hidden=!old||!!o.me;$('notew').hidden=$('ldel').hidden=!old;
   const once=old&&l.from===l.until;$('lall').hidden=!old||once;$('lsave').textContent=old&&!once?'이번만 변경':'저장';$('ldel').textContent=once?'삭제':'이 날부터 삭제';
