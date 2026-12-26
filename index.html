@@ -101,7 +101,7 @@ form label{font-size:14px;font-weight:500}form .w{grid-column:1/-1}
 .mini #full{display:block}#full{display:none;min-height:36px;padding:4px 12px;background:#ffffff1c;border:0;color:#fff;font-size:14px}
 #mini li{display:grid;grid-template-columns:auto 52px minmax(0,1fr);gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}#mini ul{list-style:none;margin:0;padding:0}
 #mini b{font-weight:600}#mini span{overflow-wrap:anywhere}
-#mac,#bk{border-top:1px solid var(--line);margin-top:16px;padding-top:16px}#mac .bar,#bk .bar{margin:10px 0 0}
+#mac,#bk,#sy{border-top:1px solid var(--line);margin-top:16px;padding-top:16px}#mac .bar,#bk .bar,#sy .bar{margin:10px 0 0}#syf{display:block}#sy h3{font-size:16px;font-weight:600;margin:20px 0 0}#sy a{color:inherit;font-weight:600}#sy label{display:block;margin-top:10px}
 /* 다듬은 모양 */
 h1{font-size:20px;font-weight:600;letter-spacing:-.03em}
 header{padding:16px max(3vw,16px) 26px}
@@ -179,6 +179,17 @@ dialog{margin:auto 0 0;width:100%;max-width:100%;border-radius:24px 24px 0 0;max
 <label class="chk"><input type="checkbox" id="n-l" name="l" checked>레슨</label><label class="chk"><input type="checkbox" id="n-m" name="m" checked>개인 시간</label>
 <p class="warn w" id="ne" role="status" hidden></p><button class="main w" id="nsave">캘린더 파일 만들기</button></form>
 <ol><li>파일이 나오면 캘린더로 열거나, “파일에 저장”한 뒤 파일 앱에서 눌러 여세요.</li><li>“모두 추가”를 누르고 새 캘린더(예: 레슨 알림)를 만들어 거기에 넣으세요.</li><li>시간표가 바뀌면 그 캘린더를 지우고 파일을 다시 넣으세요. 저절로 바뀌지는 않아요.</li></ol>
+<div id="sy" hidden><h2>기기 연결과 위젯</h2>
+<p class="sub" id="syt" role="status" style="margin:6px 0 0"></p>
+<form id="syf"><p class="sub" style="margin:6px 0 0">내 GitHub의 비공개 저장소에 시간표를 저장해서 아이폰, 맥, 위젯이 같은 내용을 보게 해요. 기기마다 한 번만 연결하면 돼요.</p>
+<ol><li><a id="sy1" target="_blank" rel="noopener">비공개 저장소 만들기</a>를 열고 Create repository를 누르세요.</li><li><a id="sy2" target="_blank" rel="noopener">연결 키 만들기</a>를 열고, Repository access에서 <b>Only select repositories</b>와 방금 만든 저장소를 고른 뒤 Generate token을 누르세요.</li><li>나온 키를 복사해 아래에 붙여 넣으세요. 다른 기기에서도 같은 키를 쓰니 암호 앱에 보관해 두세요.</li></ol>
+<label>저장소<input id="sy-repo" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="off" placeholder="아이디/lesson-data" required></label>
+<label>연결 키<input id="sy-key" type="password" autocomplete="off" placeholder="github_pat_…" required></label>
+<p class="warn" id="sye" role="status" hidden></p><div class="bar"><button class="main" id="sygo">연결하기</button></div></form>
+<div id="syon" hidden><div class="bar"><button id="synow">지금 맞추기</button><button id="syoff" class="del">이 기기 연결 끊기</button></div>
+<h3>아이폰 홈 화면 위젯</h3><ol><li>App Store에서 무료 앱 <a href="https://apps.apple.com/app/scriptable/id1405459188" target="_blank" rel="noopener">Scriptable</a>을 받으세요.</li><li>아래 버튼으로 위젯 코드를 복사하고, Scriptable에서 ＋를 눌러 붙여 넣으세요. 이름은 “레슨 시간표”로 바꾸고 ▶를 한 번 눌러 일정이 나오는지 보세요.</li><li>홈 화면이나 잠금 화면에 Scriptable 위젯을 추가하고, 길게 눌러 위젯 편집의 Script에서 “레슨 시간표”를 고르세요. Parameter에 “레슨”이나 “개인”을 쓰면 그것만 보여요.</li></ol>
+<div class="bar"><button class="main" id="sycopy">위젯 코드 복사</button></div><p class="sub" style="margin:8px 0 0">코드에 연결 키가 들어 있으니 다른 사람에게 보내지 마세요.</p>
+<h3>맥 위젯</h3><p class="sub" style="margin:6px 0 0">시스템 설정의 “데스크탑 및 Dock”에서 “iPhone 위젯 사용”을 켜고, 바탕화면을 오른쪽 클릭해 “위젯 편집”에서 Scriptable을 추가하세요. macOS Sonoma 이상이고 아이폰과 같은 Apple 계정이어야 해요.</p></div></div>
 <div id="bk"><h2>백업</h2><p class="sub" id="bkt" style="margin:6px 0 0">학생, 일정, 정산을 파일 하나로 보관하거나 다른 기기로 옮길 수 있어요.</p><div class="bar"><button id="bout">백업 파일 만들기</button><button id="bin">백업 불러오기</button><input type="file" id="bfile" accept=".json,application/json" hidden></div><p class="warn" id="be" role="status" hidden></p></div>
 <div id="mac" hidden><h2>맥</h2><p class="sub" id="mact" style="margin:6px 0 0"></p><div class="bar"><button id="minst" hidden>맥 앱으로 설치</button><button id="mmini" hidden>작은 위젯으로 띄우기</button><button id="mtray" hidden>메뉴 막대에 보이기</button><button id="mnoti" hidden>맥 알림 켜기</button></div></div></dialog>
 
@@ -524,13 +535,83 @@ function localDb(){
   const snap=c=>({docs:Object.entries(read()[c]||{}).map(([id,v])=>({id,data:()=>v})),metadata:{fromCache:false}}),fire=c=>subs.filter(x=>x[0]===c).forEach(x=>x[1](snap(c)));
   read();localStorage.setItem(KEY+'-test','1');localStorage.removeItem(KEY+'-test');
   addEventListener('storage',e=>{if(e.key===KEY||e.key===null)for(const[c,f]of subs)f(snap(c))});
-  const write=(c,id,v)=>{const a=read();a[c]??={};if(v)a[c][id]=v;else delete a[c][id];localStorage.setItem(KEY,JSON.stringify(a))};
-  return{collection:c=>({onSnapshot:f=>{subs.push([c,f]);setTimeout(()=>f(snap(c)))}}),doc:q=>{const[c,id]=q.split('/');return{set:async v=>write(c,id,v),delete:async()=>write(c,id,null)}}};
+  const stamps=()=>JSON.parse(localStorage.getItem(KEY+'-t')||'{}');
+  const write=(c,id,v)=>{const a=read(),t=stamps(),k=c+'/'+id;a[c]??={};if(v)a[c][id]=v;else delete a[c][id];t[k]=Math.max(Date.now(),(t[k]||0)+1);localStorage.setItem(KEY,JSON.stringify(a));localStorage.setItem(KEY+'-t',JSON.stringify(t));sync?.soon()};
+  // 다른 기기와 맞출 때 쓴다. all 은 전체와 바꾼 시각, put 은 합친 결과를 저장하고 화면을 새로 그린다
+  const all=()=>{const data=read(),t=stamps();for(const c in data)for(const id in data[c])t[c+'/'+id]??=1;return{data,t}};
+  const put=x=>{localStorage.setItem(KEY,JSON.stringify(x.data));localStorage.setItem(KEY+'-t',JSON.stringify(x.t));for(const[c,f]of subs)f(snap(c))};
+  return{all,put,collection:c=>({onSnapshot:f=>{subs.push([c,f]);setTimeout(()=>f(snap(c)))}}),doc:q=>{const[c,id]=q.split('/');return{set:async v=>write(c,id,v),delete:async()=>write(c,id,null)}}};
+}
+// 기기끼리 맞추기: 비공개 GitHub 저장소의 파일 하나를 함께 쓴다. 문서마다 마지막에 바꾼 쪽을 남기고, 삭제는 시각만 남긴다
+let sync=null;
+const SK='lesson-timetable-sync',SPATH='lesson-db.json';
+function merge(L,R){
+  const data=structuredClone(L.data),t={...L.t};let pull=false,push=false;
+  const rt={...R.t};for(const c in R.data)for(const id in R.data[c])rt[c+'/'+id]??=1;
+  for(const k in rt){const[c,id]=k.split('/');if(!Object.hasOwn(T,c)||!id||rt[k]<(t[k]||0))continue;
+    const v=R.data[c]?.[id];if(rt[k]===t[k]&&JSON.stringify(v)===JSON.stringify(data[c]?.[id]))continue;
+    pull=true;t[k]=rt[k];data[c]??={};if(v)data[c][id]=v;else delete data[c][id]}
+  for(const k in t)if(t[k]>(rt[k]||0))push=true;
+  return{data,t,pull,push};
+}
+const b64=s=>{let o='';for(const b of new TextEncoder().encode(s))o+=String.fromCharCode(b);return btoa(o)},unb64=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g,'')),c=>c.charCodeAt(0)));
+function makeSync(){
+  let cfg=null,busy=false,again=false,timer,last=0,err='',code='';try{cfg=JSON.parse(localStorage.getItem(SK))}catch{}
+  const api=(g,path,o={})=>fetch('https://api.github.com/repos/'+g.repo+path,{cache:'no-store',...o,headers:{Authorization:'Bearer '+g.token,Accept:'application/vnd.github+json',...o.headers}});
+  const fail=s=>Object.assign(new Error(),{ko:s===401?'연결 키가 만료됐거나 맞지 않아요. 연결을 끊고 새 키로 다시 연결해 주세요.':s===403||s===404?'저장소에 쓸 권한이 없어요. 키의 저장소와 Contents 권한을 확인해 주세요.':'GitHub에 저장하지 못했어요. 잠시 뒤 다시 맞출게요.'});
+  const ui=()=>{$('sy').hidden=false;$('syf').hidden=!!cfg;$('syon').hidden=!cfg;$('syt').hidden=!cfg;
+    if(cfg){const d=new Date(last);$('syt').textContent=err||(last?`${cfg.repo}와 연결됨 · ${hm(d.getHours()*60+d.getMinutes())}에 맞췄어요`:`${cfg.repo}와 맞추는 중이에요`)}
+    $('bkt').textContent=cfg?'연결한 기기끼리는 자동으로 맞춰져요. 만일을 위해 파일로도 보관할 수 있어요.':'지금은 이 기기의 이 브라우저에만 저장돼요. 방문 기록을 지우면 함께 지워질 수 있으니 가끔 백업하거나, 위에서 기기를 연결해 주세요.'};
+  async function once(g){
+    const r=await api(g,'/contents/'+SPATH);if(!r.ok&&r.status!==404)throw fail(r.status);
+    let R={data:{},t:{}},sha;
+    if(r.ok){const j=await r.json();sha=j.sha;
+      let s;if(j.encoding==='base64')s=unb64(j.content);else{const q=await api(g,'/contents/'+SPATH,{headers:{Accept:'application/vnd.github.raw+json'}});if(!q.ok)throw fail(q.status);s=await q.text()}
+      let x;try{x=JSON.parse(s)}catch{}
+      if(x?.app!=='lesson-timetable'||!x.data)throw Object.assign(new Error(),{ko:'저장소의 시간표 파일을 읽지 못했어요. 이 기기의 내용은 그대로 있어요.'});
+      R={data:x.data,t:x.t||{}}}
+    await chain;if(cfg!==g)return true;
+    const m=merge(db.all(),R);if(m.pull)db.put(m);
+    if(!m.push&&sha)return true;
+    const w=await api(g,'/contents/'+SPATH,{method:'PUT',body:JSON.stringify({message:'시간표 저장',content:b64(JSON.stringify({app:'lesson-timetable',version:1,data:m.data,t:m.t})),...(sha?{sha}:{})})});
+    if(w.ok)return true;if(w.status===409||w.status===422)return false;throw fail(w.status);
+  }
+  async function run(){
+    if(!cfg||!ready)return;if(busy){again=true;return}busy=true;clearTimeout(timer);
+    const g=cfg;
+    try{let ok=false;for(let i=0;i<4&&!ok;i++){if(i)await new Promise(f=>setTimeout(f,300*i+Math.random()*300));ok=await once(g)}
+      if(!ok)throw fail(409);if(cfg===g){last=Date.now();err=''}}
+    catch(e){if(cfg===g)err=e.ko||'인터넷에 연결되면 다시 맞출게요. 이 기기에는 저장되어 있어요.'}
+    busy=false;ui();if(again){again=false;soon()}
+  }
+  const soon=()=>{if(!cfg)return;clearTimeout(timer);timer=setTimeout(run,800)};
+  const getCode=()=>fetch('scriptable-widget.js').then(r=>r.ok?r.text():'').then(x=>{if(x)code=x}).catch(()=>{});
+  const user=location.hostname.endsWith('.github.io')?location.hostname.slice(0,-10):'';
+  $('sy-repo').value=user?user+'/lesson-data':'';
+  $('sy1').href='https://github.com/new?name=lesson-data&visibility=private';
+  $('sy2').href='https://github.com/settings/personal-access-tokens/new?name=lesson-timetable&description=Lesson+timetable+sync&expires_in=366&contents=write';
+  $('syf').onsubmit=async e=>{e.preventDefault();const bad=m=>{$('sye').textContent=m;$('sye').hidden=!m};bad('');
+    const g={repo:$('sy-repo').value.trim().replace(/^https:\/\/github\.com\//,'').replace(/(\.git)?\/?$/,''),token:$('sy-key').value.trim()};
+    if(!/^[\w.-]+\/[\w.-]+$/.test(g.repo))return bad('저장소를 “아이디/저장소” 모양으로 적어 주세요.');
+    if(!/^[\x21-\x7e]+$/.test(g.token))return bad('연결 키를 다시 복사해 붙여 넣어 주세요.');
+    $('sygo').disabled=true;
+    try{const r=await api(g,'');
+      if(r.status===401)bad('연결 키가 맞지 않아요. 키를 다시 복사해 주세요.');
+      else if(!r.ok)bad('저장소를 찾지 못했어요. 이름과, 키를 만들 때 고른 저장소를 확인해 주세요.');
+      else if((await r.json()).private!==true)bad('공개 저장소라서 연결하지 않았어요. 학생 정보가 보이지 않게 비공개(Private) 저장소를 써 주세요.');
+      else{localStorage.setItem(SK,JSON.stringify(g));cfg=g;last=0;err='';$('sy-key').value='';ui();getCode();await run();if(!err)toast('연결했어요. 이제 바꾼 내용이 자동으로 맞춰져요')}}
+    catch{bad('GitHub에 연결하지 못했어요. 인터넷 연결을 확인해 주세요.')}
+    $('sygo').disabled=false};
+  $('synow').onclick=()=>run().then(()=>{if(!err)toast('맞췄어요')});
+  $('syoff').onclick=()=>{localStorage.removeItem(SK);cfg=null;err='';last=0;clearTimeout(timer);ui();toast('이 기기의 연결을 끊었어요. 시간표는 이 기기에 그대로 있어요')};
+  $('sycopy').onclick=()=>{if(!code){getCode();toast('위젯 코드를 받는 중이에요. 잠시 뒤 다시 눌러 주세요.');return}
+    copy(code.replace('__CFG__',()=>JSON.stringify({...cfg,path:SPATH})),'위젯 코드를 복사했어요. Scriptable에 붙여 넣으세요')};
+  document.addEventListener('visibilitychange',run);addEventListener('online',run);setInterval(()=>{if(!document.hidden)run()},60000);
+  ui();if(cfg)getCode();return{soon,run};
 }
 const localSave={save:async({filename,data})=>{const a=document.createElement('a'),u=URL.createObjectURL(new Blob([data],{type:filename.endsWith('.ics')?'text/calendar;charset=utf-8':'application/json'}));a.href=u;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)}};
 function standalone(){
   for(const[rel,href]of[['manifest','manifest.webmanifest'],['apple-touch-icon','icon-180.png'],['icon','icon-180.png']]){const l=document.createElement('link');l.rel=rel;l.href=href;document.head.append(l)}
-  $('bkt').textContent='이 링크에서는 지금 쓰는 기기의 이 브라우저에만 저장돼요. 방문 기록을 지우면 함께 지워질 수 있으니 가끔 백업해 주세요. 다른 기기로는 백업 파일로 옮겨요.';
   navigator.storage?.persist?.().catch(()=>{});
   if(location.protocol==='https:')navigator.serviceWorker?.register('sw.js').catch(()=>{});
 }
@@ -558,13 +639,13 @@ $('bfile').onchange=async()=>{const f=$('bfile').files[0];if(!f)return;if(!ready
 async function connect(){
   window.claude?.use?.('downloads').then(x=>dl=x,()=>{});macStart().catch(()=>{});
   const slow=setTimeout(()=>{if(!ready)note('아직 저장소에 연결하지 못했어요. 연결되면 자동으로 열려요.')},10000);
-  if(alone){standalone();dl=localSave;try{db=localDb()}catch{clearTimeout(slow);note('이 브라우저에서는 저장할 수 없어요. 시크릿 모드라면 일반 창에서 열어 주세요.');return}}
+  if(alone){standalone();dl=localSave;try{db=localDb();sync=makeSync()}catch{clearTimeout(slow);note('이 브라우저에서는 저장할 수 없어요. 시크릿 모드라면 일반 창에서 열어 주세요.');return}}
   else db=await(window.claude?.use?.('db')??null);
   if(!db){clearTimeout(slow);note('저장소에 연결할 수 없어요. claude.ai에 로그인한 상태로 이 페이지를 열어 주세요.');return}
   for(const c in T)db.collection(c).onSnapshot(s=>{
     T[c]=Object.fromEntries(s.docs.map(d=>[d.id,d.data()]));
     if(!s.metadata.fromCache)live.add(c);
-    if(!ready&&live.size===Object.keys(T).length){ready=true;clearTimeout(slow);note('');$('add').disabled=$('sa').disabled=$('aa').disabled=false}
+    if(!ready&&live.size===Object.keys(T).length){ready=true;clearTimeout(slow);note('');$('add').disabled=$('sa').disabled=$('aa').disabled=false;sync?.run()}
     render();
   },()=>{clearTimeout(slow);ready=false;$('add').disabled=$('sa').disabled=$('aa').disabled=true;note('저장소 연결이 끊겼어요. 페이지를 새로고침해 주세요.')});
 }
